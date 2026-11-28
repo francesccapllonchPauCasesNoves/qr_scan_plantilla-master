@@ -14,12 +14,28 @@ class ScanTitles extends StatelessWidget {
     return ListView.builder(
       
       itemCount: scans.length,
-      itemBuilder: (_, index) => ListTile(
-        leading: Icon(Icons.home_outlined),
-        title: Text(scans[index].valor),
-        subtitle: Text(scans[index].id.toString()),
-        trailing: Icon(Icons.keyboard_arrow_right_outlined),
-        onTap: () {},  
+      itemBuilder: (_, index) => Dismissible(
+        key: UniqueKey(),
+        background: Container(color: Colors.red,
+        child: Align(
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Icon(Icons.delete_forever),
+            ),
+            alignment: Alignment.centerRight,
+          ),
+        ),
+        onDismissed: (DismissDirection direccio){
+          Provider.of<ScanListProvider>(context,listen: false)
+          .esborrarPerId(scans[index].id!);
+        },
+        child: ListTile(
+          leading: const Icon(Icons.home_outlined),
+          title: Text(scans[index].valor),
+          subtitle: Text(scans[index].id.toString()),
+          trailing: const Icon(Icons.keyboard_arrow_right_outlined),
+          onTap: () {},  
+        ),
       ),
     );
 

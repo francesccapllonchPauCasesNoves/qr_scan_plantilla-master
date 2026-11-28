@@ -6,6 +6,6 @@ class MapasScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ScanTitles(tipus: 'geo');
+    return const ScanTitles(tipus: 'geo');
   }
 }

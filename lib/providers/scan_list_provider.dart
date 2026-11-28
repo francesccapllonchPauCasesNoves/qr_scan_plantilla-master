@@ -12,7 +12,7 @@ class ScanListProvider extends ChangeNotifier{
     nouScan.id = id;
 
     if(nouScan.tipus == tipusSeleccionat){
-      this.scans.add(nouScan);
+      scans.add(nouScan);
       notifyListeners(); 
     }
     return nouScan;

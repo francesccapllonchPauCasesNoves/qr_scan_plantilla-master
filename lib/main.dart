@@ -10,7 +10,7 @@ void main() => runApp(MultiProvider(
     ChangeNotifierProvider(create: (_) => UiProvider()),
     ChangeNotifierProvider(create: (_)=> ScanListProvider())
   ],
-  child: MyApp()));
+  child: const MyApp()));
 
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);

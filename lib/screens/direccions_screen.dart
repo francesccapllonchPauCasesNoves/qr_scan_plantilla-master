@@ -6,6 +6,6 @@ class DireccionsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ScanTitles(tipus: 'http');
+    return const ScanTitles(tipus: 'http');
   }
 }

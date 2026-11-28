@@ -8,7 +8,7 @@ class CustomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final uiProvider = Provider.of<UiProvider>(context);
-    final currentIndex = 1;
+    const currentIndex = 1;
 
     return BottomNavigationBar(
       onTap: (int i) => uiProvider.selectedMenuOpt = i,
@@ -16,11 +16,11 @@ class CustomNavigationBar extends StatelessWidget {
         currentIndex: currentIndex,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: const Icon(Icons.map),
+            icon: Icon(Icons.map),
             label: 'Mapa',
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.compass_calibration),
+            icon: Icon(Icons.compass_calibration),
             label: 'Direccions',
           )
         ]);

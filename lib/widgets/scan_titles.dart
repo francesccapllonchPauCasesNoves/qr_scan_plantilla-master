@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_scan/providers/scan_list_provider.dart';
+import 'package:qr_scan/utils/utils.dart';
 
 class ScanTitles extends StatelessWidget {
   final String tipus;
@@ -34,7 +35,9 @@ class ScanTitles extends StatelessWidget {
           title: Text(scans[index].valor),
           subtitle: Text(scans[index].id.toString()),
           trailing: const Icon(Icons.keyboard_arrow_right_outlined),
-          onTap: () {},  
+          onTap: () {
+            launchURL(context, scans[index]);
+          },  
         ),
       ),
     );
